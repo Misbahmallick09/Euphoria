@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euphoria Home Bakery — Backend &amp; Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --header-color: #fc0015;
+      --heading-color: #fc0015;
+      --button-bg-color: #fc0015;
+      --secondary-red-color: #d82d37;
+      --banner-background-color: #ffe8ee;
+      --category-card-color: #ffb9ca;
+      --white-color: #ffffff;
+      --text-color: #070707;
+      --subheading-color: #515151;
+      --eggless-color: #00a651;
+      --cream-surface: #fff5ee;
+      --dropdown-cream: #fff2e9;
+      --euphoria-magenta: #8c186d;
+      --primary-font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --script-font: "Pacifico", cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--primary-font-family);
+      color: var(--text-color);
+      background: #fdf8f5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* TOP BAR */
+    .admin-header {
+      background: var(--header-color);
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-header-inner {
+      width: 92%;
+      max-width: 1360px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+    }
+
+    .brand-wordmark-main {
+      font-family: var(--script-font);
+      font-size: 27px;
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      line-height: 1.05;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-wordmark-sub {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+      margin-top: 3px;
+      padding-left: 2px;
+    }
+
+    .header-portal-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ef08e;
+      box-shadow: 0 0 0 3px rgba(78, 240, 142, 0.28);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-white-btn {
+      background: #ffffff;
+      color: var(--heading-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s, background 0.14s;
+    }
+
+    .header-white-btn:hover {
+      background: #fff5ee;
+      transform: translateY(-1px);
+    }
+
+    .header-ghost-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* SHELL */
+    .admin-main {
+      width: 92%;
+      max-width: 1360px;
+      margin: 28px auto 60px;
+    }
+
+    .lock-card {
+      max-width: 450px;
+      margin: 60px auto;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.1);
+      border: 1px solid #f2e0e4;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lock-card-head {
+      background: linear-gradient(90deg, rgba(255, 233, 217, 0.75), rgba(255, 185, 202, 0.7));
+      padding: 22px;
+    }
+
+    .lock-card-body {
+      padding: 28px 26px 32px;
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #f0e1e4;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+    }
+
+    /* TABS */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #f0e4e7;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .admin-tab-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff5ee;
+      color: #444;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .admin-tab-btn:hover {
+      background: #ffe8ee;
+      color: var(--heading-color);
+    }
+
+    .admin-tab-btn.active {
+      background: var(--heading-color);
+      color: #ffffff;
+    }
+
+    /* KPIS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--cream-surface);
+      border: 1px solid #f3dfd3;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--subheading-color);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #6d555b;
+      margin-top: 4px;
+    }
+
+    /* TABLES */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #eee4e6;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.admin-table th,
+    table.admin-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f3eced;
+      vertical-align: middle;
+    }
+
+    table.admin-table th {
+      background: #fff5ee;
+      font-weight: 700;
+      color: #2b2b2b;
+      white-space: nowrap;
+    }
+
+    table.admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #ffe8ee;
+      color: var(--heading-color);
+    }
+
+    .status-pill.green {
+      background: #e3f6eb;
+      color: #0e7c42;
+    }
+
+    /* CONTROLS */
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #dcd6d8;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+      transition: border-color 0.15s;
+    }
+
+    .field-input:focus {
+      border-color: var(--heading-color);
+    }
+
+    .primary-red-btn {
+      height: 44px;
+      padding: 0 22px;
+      background: var(--button-bg-color);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s;
+    }
+
+    .primary-red-btn:hover {
+      background: #dc0013;
+    }
+
+    .outline-red-btn {
+      padding: 8px 16px;
+      border: 1.5px solid var(--heading-color);
+      color: var(--heading-color);
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .outline-red-btn:hover {
+      background: #fff2f5;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e1d4d8;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-color);
+      background: #ffffff;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      border-color: var(--heading-color);
+      color: var(--heading-color);
+      background: #fff2f5;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 86px;
+      right: 22px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast-item {
+      background: #070707;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      border-left: 4px solid var(--heading-color);
+      max-width: 360px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 7, 7, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .ui-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-portal-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-header-inner {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div style="display:flex;align-items:center;gap:18px">
+        <a href="index.html" class="brand-lockup" title="Euphoria Home Bakery">
+          <svg width="36" height="38" viewBox="0 0 64 68" fill="none" aria-hidden="true">
+            <circle cx="33" cy="11" r="4" fill="#fecc29"/>
+            <path d="M33 9C34 5 37 3 41 2" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M14 36C12 31 18 26 26 26C21 23 23 17 32 16C40 16 44 21 39 25C47 25 53 30 50 36C48 40 16 40 14 36Z" fill="#ffffff"/>
+            <path d="M22 28C28 29 37 29 43 26" stroke="#fc0015" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 34C27 36 39 36 47 33" stroke="#fc0015" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15 41H49L44 61C43.5 63 41.8 64 39.8 64H24.2C22.2 64 20.5 63 20 61L15 41Z" fill="#ffffff"/>
+            <path d="M22 43L24 61M28 43L29 61M36 43L35 61M42 43L40 61" stroke="#fc0015" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-wordmark">
+            <span class="brand-wordmark-main">euphoria</span>
+            <span class="brand-wordmark-sub">Home Bakery</span>
+          </div>
+        </a>
+
+        <div class="header-portal-pill">
+          <span class="sync-dot"></span>
+          <span>Admin Backend • Live Storefront Sync</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-white-btn">
+          <span>Open Customer Store</span>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="lockAdminBtn" class="header-ghost-btn" style="display:none" onclick="lockAdmin()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Lock</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="adminRoot" class="admin-main"></main>
+
+  <!-- Image / Detail Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" onclick="if(event.target===this)closePreview()">
+    <div class="modal-card">
+      <div class="lock-card-head" style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px">
+        <strong id="previewTitle">Preview</strong>
+        <button onclick="closePreview()" style="width:30px;height:30px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="previewBody" style="padding:20px"></div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "euphoria_home_bakery_db_v1";
+
+    const FALLBACK_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fff5ee"/><circle cx="200" cy="190" r="115" fill="#ffe8ee"/><path d="M115 215h170l-14 75c-3 14-14 22-28 22h-86c-14 0-25-8-28-22l-14-75z" fill="#8c186d"/><path d="M108 195c-6-22 18-42 52-42-14-16-2-42 36-44 36-2 52 22 32 39 34 0 58 22 50 47-6 18-164 18-170 0z" fill="#fc0015"/><circle cx="205" cy="90" r="14" fill="#fecc29"/></svg>`);
+
+    function safeImgAttr(src) {
+      return `src="${src}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=FALLBACK_SVG"`;
+    }
+
+    const STATUS_STEPS = [
+      "Order Confirmed",
+      "Baking Fresh",
+      "Hygiene & Quality Check",
+      "Out for Delivery",
+      "Delivered"
+    ];
+
+    const UI_SVG = {
+      lock: '<svg width="28" height="28" fill="none" stroke="#8c186d" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      chart: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9m-5 8V5m-5 12v-3"/></svg>',
+      box: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+      cake: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M2 21h20"/><path d="M7 8v3m5-3v3m5-3v3"/></svg>',
+      sparkle: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>',
+      tag: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+      db: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+      mail: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      download: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      upload: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      refresh: '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+      trash: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/></svg>'
+    };
+
+    function ico(name) {
+      return `<span class="ui-ico">${UI_SVG[name] || ""}</span>`;
+    }
+
+    const FALLBACK_SEED_DB = {
+      products: [
+        {
+          id: "eup-101",
+          name: "Rich Chocolate Truffle Cake",
+          category: "classic",
+          occasions: ["birthday", "anniversary", "60min"],
+          flavour: "Chocolate",
+          price: 549,
+          mrp: 629,
+          rating: 4.9,
+          reviewsCount: "9.3K",
+          eggless: true,
+          badge: "Best Seller",
+          express60: true,
+          desc: "Velvety dark ganache layers freshly baked with complete hygiene.",
+          images: ["https://bkmedia.bakingo.com/choco-truffle-cake0005choc-AA.jpg"]
+        }
+      ],
+      cart: [],
+      wishlist: [],
+      location: null,
+      user: null,
+      users: [],
+      orders: [
+        {
+          id: "EUP-2026-1001",
+          createdAt: "2026-12-10T14:20:00+05:30",
+          customerName: "Ananya Chatterjee",
+          phone: "7003660566",
+          address: "Salt Lake Sector V, Kolkata 700091",
+          location: "Kolkata — Salt Lake / Sector V",
+          slot: "Today Standard • Free",
+          paymentMethod: "UPI / PhonePe",
+          statusStep: 2,
+          items: [
+            {
+              productId: "eup-103",
+              name: "Roses Topped Vanilla Cream Cake",
+              weight: "1 Kg",
+              eggless: true,
+              message: "Happy Anniversary!",
+              qty: 1,
+              unitPrice: 2049,
+              img: "https://bkmedia.bakingo.com/sq-round-pink-roses-vanilla-cake-rosecake2561vani-AAAA_0.jpg"
+            }
+          ],
+          addons: [{ id: "add-1", name: "Gold Happy Anniversary Topper", price: 79, qty: 1 }],
+          coupon: "EUPHORIA250",
+          discount: 250,
+          deliveryFee: 0,
+          total: 1878
+        }
+      ],
+      customBookings: [
+        {
+          id: "CUST-2026-401",
+          createdAt: "2026-12-10T11:30:00+05:30",
+          customerName: "Rohan Sen",
+          phone: "9830011223",
+          occasion: "Anniversary",
+          flavour: "Belgian Chocolate",
+          weight: "2 Kg (2-Tier)",
+          eggless: true,
+          eventDate: "2026-12-15",
+          notes: "White & royal magenta floral theme with gold Happy Anniversary topper.",
+          refImage: "",
+          status: "Quoted ₹2,850"
+        }
+      ],
+      reviews: {},
+      reminders: [],
+      coupons: [
+        { code: "EUPHORIA250", type: "flat", value: 250, minOrder: 999, desc: "Flat ₹250 OFF on orders ₹999+" },
+        { code: "FIRST15", type: "pct", value: 15, maxDiscount: 200, minOrder: 449, desc: "15% OFF up to ₹200 on first order" },
+        { code: "HYGIENE10", type: "pct", value: 10, maxDiscount: 150, minOrder: 399, desc: "10% OFF fresh home-baked special" },
+        { code: "MAGIC750", type: "flat", value: 300, minOrder: 1199, desc: "Unlocked via 3 Celebration Reminders (₹300 Instant OFF)" }
+      ],
+      subscribers: ["euphoriathecakeshopeuphoria@gmail.com"],
+      chatLog: []
+    };
+
+    const EuphoriaBackend = {
+      loadState() {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          try {
+            return JSON.parse(raw);
+          } catch (e) {}
+        }
+        localStorage.setItem(DB_KEY, JSON.stringify(FALLBACK_SEED_DB));
+        return JSON.parse(JSON.stringify(FALLBACK_SEED_DB));
+      },
+      saveState(state) {
+        localStorage.setItem(DB_KEY, JSON.stringify(state));
+      }
+    };
+
+    let db = EuphoriaBackend.loadState();
+    let adminUnlocked = sessionStorage.getItem("euphoria_admin_auth") === "1";
+    let currentTab = "overview";
+    let orderStatusFilter = "all";
+    let orderSearchQuery = "";
+    let prodSearchQuery = "";
+    let newProdUploadedImg = "";
+
+    function showToast(msg) {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function openPreview(title, html) {
+      document.getElementById("previewTitle").textContent = title;
+      document.getElementById("previewBody").innerHTML = html;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+    }
+
+    function unlockAdmin(ev) {
+      ev.preventDefault();
+      if (document.getElementById("adminPinInput").value.trim() === "2026") {
+        adminUnlocked = true;
+        sessionStorage.setItem("euphoria_admin_auth", "1");
+        renderApp();
+        showToast("Admin portal unlocked.");
+      } else {
+        showToast("Incorrect PIN (Demo PIN: 2026)");
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      sessionStorage.removeItem("euphoria_admin_auth");
+      renderApp();
+    }
+
+    function renderApp() {
+      const root = document.getElementById("adminRoot");
+      document.getElementById("lockAdminBtn").style.display = adminUnlocked ? "inline-flex" : "none";
+
+      if (!adminUnlocked) {
+        root.innerHTML = `
+          <div class="lock-card">
+            <div class="lock-card-head">
+              <div style="width:60px;height:60px;border-radius:16px;background:#ffffff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(140,24,109,0.12);margin-bottom:8px">
+                ${UI_SVG.lock}
+              </div>
+              <div style="font-family:var(--script-font);font-size:28px;color:var(--euphoria-magenta);line-height:1.1">euphoria</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:2.3px;color:var(--heading-color);margin-top:3px">HOME BAKERY ADMIN</div>
+            </div>
+            <div class="lock-card-body">
+              <h1 style="font-size:21px;font-weight:700;margin-bottom:6px">Backend &amp; Operations Portal</h1>
+              <p style="font-size:14px;color:var(--subheading-color);margin-bottom:20px">Manage live orders, edit cake catalog, quote custom bookings, and sync directly with your customer storefront. (Demo PIN: <strong>2026</strong>)</p>
+              <form onsubmit="unlockAdmin(event)" style="display:flex;flex-direction:column;gap:12px">
+                <input id="adminPinInput" type="password" class="field-input" value="2026" placeholder="Enter Admin PIN (2026)" required />
+                <button type="submit" class="primary-red-btn" style="width:100%">Enter Admin Dashboard</button>
+              </form>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const revenue = db.orders.reduce((s, o) => s + o.total, 0);
+      const pendingOrders = db.orders.filter((o) => o.statusStep < 4).length;
+
+      root.innerHTML = `
+        <div class="panel-card">
+          <div class="admin-tabs">
+            <button class="admin-tab-btn ${currentTab === "overview" ? "active" : ""}" onclick="currentTab='overview';renderApp()">${ico("chart")} Overview</button>
+            <button class="admin-tab-btn ${currentTab === "orders" ? "active" : ""}" onclick="currentTab='orders';renderApp()">${ico("box")} Orders (${db.orders.length})</button>
+            <button class="admin-tab-btn ${currentTab === "products" ? "active" : ""}" onclick="currentTab='products';renderApp()">${ico("cake")} Catalog CRUD (${db.products.length})</button>
+            <button class="admin-tab-btn ${currentTab === "custom" ? "active" : ""}" onclick="currentTab='custom';renderApp()">${ico("sparkle")} Custom Bookings (${db.customBookings.length})</button>
+            <button class="admin-tab-btn ${currentTab === "marketing" ? "active" : ""}" onclick="currentTab='marketing';renderApp()">${ico("tag")} Coupons &amp; Leads</button>
+            <button class="admin-tab-btn ${currentTab === "db" ? "active" : ""}" onclick="currentTab='db';renderApp()">${ico("db")} Database Tools</button>
+          </div>
+          <div id="tabBody"></div>
+        </div>
+      `;
+
+      const body = document.getElementById("tabBody");
+      if (currentTab === "overview") {
+        body.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Revenue</div>
+              <div class="kpi-val">₹${revenue.toLocaleString("en-IN")}</div>
+              <div class="kpi-sub">Across ${db.orders.length} order(s)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Orders In Progress</div>
+              <div class="kpi-val">${pendingOrders}</div>
+              <div class="kpi-sub">Live status syncs to Track Order</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Custom Cake Requests</div>
+              <div class="kpi-val">${db.customBookings.length}</div>
+              <div class="kpi-sub">Direct design inquiries</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Catalog Items</div>
+              <div class="kpi-val">${db.products.length}</div>
+              <div class="kpi-sub">Published on storefront</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="font-size:17px;font-weight:700">Recent Live Orders</h2>
+            <button class="outline-red-btn" style="padding:6px 12px;font-size:12.5px" onclick="currentTab='orders';renderApp()">View All Orders</button>
+          </div>
+          ${renderOrdersTable(db.orders.slice(0, 6))}
+        `;
+      } else if (currentTab === "orders") {
+        const filtered = db.orders.filter((o) => {
+          const matchStatus = orderStatusFilter === "all" || String(o.statusStep) === orderStatusFilter;
+          const q = orderSearchQuery.trim().toLowerCase();
+          const matchQ =
+            !q ||
+            `${o.id} ${o.customerName} ${o.phone} ${o.location} ${o.items.map((x) => x.name).join(" ")}`.toLowerCase().includes(q);
+          return matchStatus && matchQ;
+        });
+
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="filter-pill ${orderStatusFilter === "all" ? "active" : ""}" onclick="orderStatusFilter='all';renderApp()">All (${db.orders.length})</button>
+              ${STATUS_STEPS.map(
+                (st, idx) => `<button class="filter-pill ${orderStatusFilter === String(idx) ? "active" : ""}" onclick="orderStatusFilter='${idx}';renderApp()">${st}</button>`
+              ).join("")}
+            </div>
+            <input class="field-input" style="max-width:280px;padding:8px 12px" value="${orderSearchQuery}" placeholder="Search Order ID, name, phone..." oninput="orderSearchQuery=this.value;renderApp()" />
+          </div>
+          ${renderOrdersTable(filtered)}
+        `;
+      } else if (currentTab === "products") {
+        const filteredProds = db.products.filter((p) => {
+          const q = prodSearchQuery.trim().toLowerCase();
+          return !q || `${p.name} ${p.category} ${p.flavour}`.toLowerCase().includes(q);
+        });
+
+        body.innerHTML = `
+          <form onsubmit="addProduct(event)" style="background:#fff5ee;padding:18px;border-radius:14px;border:1px solid #f2dfd2;margin-bottom:20px">
+            <div style="font-size:16px;font-weight:700;margin-bottom:12px">+ Add New Cake to Live Storefront</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+              <input id="admProdName" class="field-input" placeholder="Cake Title *" required />
+              <select id="admProdCat" class="field-input">
+                <option value="classic">Classic</option>
+                <option value="bento">Bento</option>
+                <option value="designer">Designer</option>
+                <option value="gourmet">Gourmet</option>
+                <option value="photo">Photo Cakes</option>
+                <option value="desserts">Desserts</option>
+                <option value="hampers">Hampers</option>
+              </select>
+              <input id="admProdFlavour" class="field-input" placeholder="Flavour (e.g. Chocolate)" required />
+              <input id="admProdPrice" type="number" class="field-input" placeholder="Selling Price ₹ *" required />
+              <input id="admProdMrp" type="number" class="field-input" placeholder="MRP ₹ (optional)" />
+              <input id="admProdBadge" class="field-input" placeholder="Badge (e.g. Best Seller)" />
+              <input id="admProdImg" class="field-input" placeholder="Image URL (or upload)" />
+              <input type="file" accept="image/*" class="field-input" style="padding:7px" onchange="handleNewProdImgUpload(event)" />
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px">
+              <div style="display:flex;gap:16px;font-size:13.5px;font-weight:600">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input id="admProdEggless" type="checkbox" checked /> 100% Eggless</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input id="admProdExpress" type="checkbox" checked /> 60-Min Express Eligible</label>
+              </div>
+              <button type="submit" class="primary-red-btn">Publish Cake to Storefront</button>
+            </div>
+          </form>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap">
+            <strong style="font-size:15px">Catalog Items (${filteredProds.length})</strong>
+            <input class="field-input" style="max-width:260px;padding:8px 12px" value="${prodSearchQuery}" placeholder="Filter cakes by name/flavour..." oninput="prodSearchQuery=this.value;renderApp()" />
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Cake</th><th>Category</th><th>Flavour</th><th>Badge</th><th>Price (₹)</th><th>60-Min</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${filteredProds
+                  .map(
+                    (p) => `<tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <img ${safeImgAttr(p.images[0])} style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0" />
+                        <div>
+                          <strong>${p.name}</strong>
+                          <div style="font-size:11.5px;color:#666">${p.eggless ? "100% Eggless" : "Contains Egg"}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>${p.category}</td>
+                    <td>${p.flavour}</td>
+                    <td><input class="field-input" style="padding:5px 8px;width:110px;font-size:12.5px" value="${p.badge || ""}" placeholder="None" onchange="updateProdField('${p.id}','badge',this.value)" /></td>
+                    <td><input type="number" class="field-input" style="padding:5px 8px;width:82px;font-size:13px" value="${p.price}" onchange="updateProdField('${p.id}','price',Number(this.value))" /></td>
+                    <td><input type="checkbox" ${p.express60 ? "checked" : ""} onchange="updateProdField('${p.id}','express60',this.checked)" /></td>
+                    <td><button style="color:var(--heading-color);font-weight:700;display:inline-flex;align-items:center;gap:4px" onclick="deleteProduct('${p.id}')">${ico("trash")} Delete</button></td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (currentTab === "custom") {
+        body.innerHTML = `
+          <div class="data-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Booking ID</th><th>Customer</th><th>Specs</th><th>Notes &amp; Photo</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                ${
+                  db.customBookings.length
+                    ? db.customBookings
+                        .map(
+                          (b, idx) => `<tr>
+                          <td><strong>${b.id}</strong><div style="font-size:12px;color:#666">Event: ${b.eventDate || "TBD"}</div></td>
+                          <td><strong>${b.customerName}</strong><div style="font-size:12.5px">${b.phone}</div></td>
+                          <td>${b.occasion}<div style="font-size:12px;color:#555">${b.flavour} • ${b.weight}</div></td>
+                          <td style="max-width:300px">
+                            <div>${b.notes}</div>
+                            ${
+                              b.refImage
+                                ? `<button class="outline-red-btn" style="padding:4px 9px;font-size:11.5px;margin-top:6px" onclick="openPreview('Reference Design — ${b.id}','<img src=\\'${b.refImage}\\' style=\\'width:100%;border-radius:10px\\'/>')">View Reference Photo</button>`
+                                : ""
+                            }
+                          </td>
+                          <td>
+                            <select class="field-input" style="padding:6px;width:auto" onchange="updateCustomStatus(${idx}, this.value)">
+                              <option ${b.status === "Pending Quote" ? "selected" : ""}>Pending Quote</option>
+                              <option ${b.status.startsWith("Quoted") ? "selected" : ""}>Quoted ₹2,850</option>
+                              <option ${b.status === "Confirmed & Baking" ? "selected" : ""}>Confirmed &amp; Baking</option>
+                              <option ${b.status === "Delivered" ? "selected" : ""}>Delivered</option>
+                              <option ${b.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                            </select>
+                          </td>
+                          <td>
+                            <a class="outline-red-btn" style="padding:5px 10px;font-size:12px" href="https://wa.me/91${b.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${b.customerName}! Regarding your Euphoria Home Bakery custom cake booking ${b.id}:`)}" target="_blank" rel="noopener">WhatsApp</a>
+                          </td>
+                        </tr>`
+                        )
+                        .join("")
+                    : `<tr><td colspan="6" style="text-align:center;padding:28px;color:#666">No custom cake bookings yet.</td></tr>`
+                }
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (currentTab === "marketing") {
+        body.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+            <div>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:10px">Active Coupons</h3>
+              <form onsubmit="addCoupon(event)" style="display:flex;gap:8px;margin-bottom:12px">
+                <input id="admCpCode" class="field-input" placeholder="CODE (e.g. SWEET100)" required />
+                <input id="admCpVal" type="number" class="field-input" style="width:120px" placeholder="Flat ₹ Off" required />
+                <button type="submit" class="primary-red-btn" style="height:40px">Add</button>
+              </form>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                ${db.coupons
+                  .map(
+                    (c, idx) => `<div style="padding:10px 14px;border:1px solid #eee;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+                    <div><strong style="color:var(--heading-color)">${c.code}</strong><div style="font-size:12.5px;color:#555">${c.desc}</div></div>
+                    <button style="color:var(--heading-color);font-weight:700;font-size:12.5px" onclick="db.coupons.splice(${idx},1);EuphoriaBackend.saveState(db);renderApp();showToast('Coupon deleted')">Remove</button>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:10px">Newsletter Subscribers (${db.subscribers.length})</h3>
+              <div style="display:flex;flex-direction:column;gap:7px;max-height:320px;overflow-y:auto">
+                ${db.subscribers.map((s) => `<div style="padding:9px 12px;background:#fff5ee;border-radius:8px;font-size:13.5px;display:flex;align-items:center;gap:8px">${ico("mail")} ${s}</div>`).join("")}
+              </div>
+
+              <h3 style="font-size:16px;font-weight:700;margin:20px 0 10px">Customer Support Chat Log (${(db.chatLog || []).length})</h3>
+              <div style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;background:#fff9fb;padding:10px;border-radius:10px;border:1px solid #f0e1e4">
+                ${(db.chatLog || []).map((m) => `<div style="font-size:12.5px"><strong>${m.from === "user" ? "Customer" : "Bot"}:</strong> ${m.text}</div>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentTab === "db") {
+        const bytes = new Blob([JSON.stringify(db)]).size;
+        body.innerHTML = `
+          <div style="background:#fff5ee;padding:24px;border-radius:14px;border:1px solid #f2dfd2">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">Shared Persistence Engine (LocalStorage + Live Cross-Tab Sync)</h3>
+            <p style="font-size:14px;color:#444;margin-bottom:16px">
+              Both <strong>admin.html</strong> and <strong>index.html</strong> read and write the shared <code>${DB_KEY}</code> store (${(bytes / 1024).toFixed(1)} KB used). Any status, catalog, or coupon change updates the customer storefront immediately.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <button class="primary-red-btn" onclick="exportDBJson()">${ico("download")} Download JSON DB Backup</button>
+              <label class="outline-red-btn" style="cursor:pointer">
+                ${ico("upload")} Restore JSON Backup
+                <input type="file" accept=".json,application/json" style="display:none" onchange="importDBJson(event)" />
+              </label>
+              <button class="outline-red-btn" onclick="resetDemoDB()">${ico("refresh")} Reset Demo Database</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderOrdersTable(orders) {
+      if (!orders.length) {
+        return `<div style="padding:28px;text-align:center;background:#fff5ee;border-radius:12px;color:#555">No orders match your filter.</div>`;
+      }
+      return `
+        <div class="data-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Items &amp; Add-ons</th><th>Total &amp; Pay</th><th>Live Status (Syncs to Track Order)</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${orders
+                .map(
+                  (o) => `<tr>
+                  <td><strong>${o.id}</strong><div style="font-size:11.5px;color:#666">${o.slot}</div></td>
+                  <td>
+                    <strong>${o.customerName}</strong>
+                    <div style="font-size:12px">${o.phone}</div>
+                    <div style="font-size:11.5px;color:#666">${o.address || o.location}</div>
+                  </td>
+                  <td>
+                    ${o.items.map((x) => `<div>• ${x.name} (${x.weight} × ${x.qty})${x.message ? ` <em>["${x.message}"]</em>` : ""}</div>`).join("")}
+                    ${(o.addons || []).map((a) => `<div style="color:#666">• + ${a.name} × ${a.qty}</div>`).join("")}
+                  </td>
+                  <td><strong>₹${o.total}</strong><div style="font-size:11.5px;color:#666">${o.paymentMethod}</div></td>
+                  <td>
+                    <select class="field-input" style="padding:6px 8px;width:auto" onchange="updateOrderStatus('${o.id}', this.value)">
+                      ${STATUS_STEPS.map((st, idx) => `<option value="${idx}" ${o.statusStep === idx ? "selected" : ""}>${st}</option>`).join("")}
+                    </select>
+                  </td>
+                  <td>
+                    <button class="outline-red-btn" style="padding:5px 10px;font-size:12px" onclick="deleteOrder('${o.id}')">Delete</button>
+                  </td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateOrderStatus(orderId, stepVal) {
+      const o = db.orders.find((x) => x.id === orderId);
+      if (o) {
+        o.statusStep = Number(stepVal);
+        EuphoriaBackend.saveState(db);
+        showToast(`Order ${orderId} updated to: ${STATUS_STEPS[o.statusStep]}`);
+      }
+    }
+
+    function deleteOrder(orderId) {
+      db.orders = db.orders.filter((o) => o.id !== orderId);
+      EuphoriaBackend.saveState(db);
+      renderApp();
+      showToast(`Deleted order ${orderId}`);
+    }
+
+    function handleNewProdImgUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        newProdUploadedImg = r.result;
+        showToast("Cake image ready for upload.");
+      };
+      r.readAsDataURL(file);
+    }
+
+    function addProduct(ev) {
+      ev.preventDefault();
+      const name = document.getElementById("admProdName").value.trim();
+      const cat = document.getElementById("admProdCat").value;
+      const flavour = document.getElementById("admProdFlavour").value.trim();
+      const price = Number(document.getElementById("admProdPrice").value);
+      const mrpVal = Number(document.getElementById("admProdMrp").value);
+      const badge = document.getElementById("admProdBadge").value.trim();
+      const eggless = document.getElementById("admProdEggless").checked;
+      const express60 = document.getElementById("admProdExpress").checked;
+      const img =
+        newProdUploadedImg ||
+        document.getElementById("admProdImg").value.trim() ||
+        "https://bkmedia.bakingo.com/choco-truffle-cake0005choc-AA.jpg";
+
+      db.products.unshift({
+        id: "eup-" + Date.now(),
+        name,
+        category: cat,
+        occasions: ["birthday", "anniversary", cat],
+        flavour,
+        price,
+        mrp: mrpVal > price ? mrpVal : null,
+        rating: 5.0,
+        reviewsCount: "New",
+        eggless,
+        badge: badge || "Fresh Drop",
+        express60,
+        desc: `Freshly baked ${name} from Euphoria Home Bakery with complete hygiene.`,
+        images: [img]
+      });
+      newProdUploadedImg = "";
+      EuphoriaBackend.saveState(db);
+      renderApp();
+      showToast(`Published "${name}" to storefront!`);
+    }
+
+    function updateProdField(pid, field, value) {
+      const p = db.products.find((x) => x.id === pid);
+      if (!p) return;
+      if (field === "price" && (!value || value <= 0)) return;
+      p[field] = value;
+      EuphoriaBackend.saveState(db);
+      showToast(`Updated ${p.name}`);
+    }
+
+    function deleteProduct(pid) {
+      db.products = db.products.filter((p) => p.id !== pid);
+      EuphoriaBackend.saveState(db);
+      renderApp();
+      showToast("Product removed from catalog.");
+    }
+
+    function updateCustomStatus(idx, val) {
+      if (db.customBookings[idx]) {
+        db.customBookings[idx].status = val;
+        EuphoriaBackend.saveState(db);
+        showToast("Custom booking status updated.");
+      }
+    }
+
+    function addCoupon(ev) {
+      ev.preventDefault();
+      const code = document.getElementById("admCpCode").value.trim().toUpperCase();
+      const val = Number(document.getElementById("admCpVal").value);
+      db.coupons.unshift({ code, type: "flat", value: val, minOrder: 399, desc: `Flat ₹${val} OFF on orders ₹399+` });
+      EuphoriaBackend.saveState(db);
+      renderApp();
+      showToast(`Coupon ${code} created!`);
+    }
+
+    function exportDBJson() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "euphoria_home_bakery_db.json";
+      a.click();
+    }
+
+    function importDBJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (!Array.isArray(parsed.products) || !Array.isArray(parsed.orders)) {
+            showToast("Invalid database JSON format.");
+            return;
+          }
+          db = parsed;
+          EuphoriaBackend.saveState(db);
+          renderApp();
+          showToast("Database restored from JSON backup.");
+        } catch {
+          showToast("Could not parse JSON file.");
+        }
+      };
+      r.readAsText(file);
+    }
+
+    function resetDemoDB() {
+      if (!confirm("Reset database to default demo data?")) return;
+      localStorage.removeItem(DB_KEY);
+      db = EuphoriaBackend.loadState();
+      renderApp();
+      showToast("Database reset! Open index.html to re-seed full 30-item catalog if needed.");
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === DB_KEY) {
+        db = EuphoriaBackend.loadState();
+        renderApp();
+      }
+    });
+
+    renderApp();
+  </script>
+</body>
+</html>

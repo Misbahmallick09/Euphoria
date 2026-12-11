@@ -47,13 +47,14 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      overflow-x: clip;
     }
 
     body {
       font-family: var(--primary-font-family);
       color: var(--text-color);
       background: var(--white-color);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -470,16 +471,53 @@
     .mobile-subbar {
       display: none;
       background: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px 10px;
       border-bottom: 1px solid #f0e4e7;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .mobile-loc-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-loc-pill {
+      flex: 1;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #fff5ee;
+      border: 1px solid #f4dde2;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4b1529;
+      text-align: left;
+    }
+
+    .mobile-loc-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .hamburger-btn {
       display: none;
       color: #ffffff;
       padding: 6px;
+      flex-shrink: 0;
     }
 
     /* ================= SECTION 1: HERO BANNER CAROUSEL ================= */
@@ -1833,7 +1871,7 @@
     }
 
     .modal-pink-header {
-      background: linear-gradient(90deg, rgba(255, 233, 217, 0.72), rgba(255, 185, 202, 0.68));
+      background: linear-gradient(90deg, #ffefe4, #ffd0dc);
       padding: 18px 24px;
       border-radius: 24px 24px 0 0;
       display: flex;
@@ -2175,12 +2213,40 @@
       display: block;
     }
 
-    /* Cart Layout */
+    /* Cart & Responsive Modal Grids */
     .cart-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
       gap: 24px;
       align-items: start;
+    }
+
+    .cart-grid > *,
+    .pdp-grid > *,
+    .custom-studio-grid > *,
+    .booking-info-grid > *,
+    .form-2col > * {
+      min-width: 0;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .custom-studio-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-info-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
     }
 
     .cart-card {
@@ -2570,13 +2636,53 @@
         height: 58px;
       }
       .header-inner {
-        width: 94%;
+        width: 100%;
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .header-left {
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+      .brand-logo-btn {
+        gap: 7px;
+      }
+      .brand-logo-btn svg {
+        width: 28px;
+        height: 30px;
+      }
+      .brand-wordmark-main {
+        font-size: 21px;
+      }
+      .brand-wordmark-sub {
+        font-size: 7.5px;
+        letter-spacing: 1.5px;
+        margin-top: 6px;
+      }
+      .header-section-two {
+        gap: 8px;
+        flex: 0 0 auto;
+      }
+      .profile-container {
+        gap: 11px;
+      }
+      .header-action-btn {
+        font-size: 10px;
+        gap: 2px;
+        padding: 2px;
+      }
+      .header-action-btn svg {
+        width: 19px;
+        height: 19px;
       }
       .hamburger-btn {
         display: inline-flex;
+        padding: 4px;
       }
       .search-desktop-wrap,
-      .menu-container {
+      .menu-container,
+      .location-container-desktop {
         display: none;
       }
       #mainContent {
@@ -2585,36 +2691,83 @@
       .mobile-subbar {
         display: flex;
       }
-      .location-container-desktop .deliver-prefix {
-        display: none;
+      .hero-carousel-wrap {
+        min-height: 460px;
       }
       .hero-slide {
-        min-height: 490px;
-        padding: 28px 5% 60px;
+        min-height: 460px;
+        padding: 22px 16px 56px;
       }
       .hero-slide-grid {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 20px;
+        gap: 16px;
+      }
+      .hero-arrow {
+        width: 34px;
+        height: 34px;
+        top: 138px;
+        transform: none;
+      }
+      .hero-arrow:hover {
+        transform: scale(1.06);
+      }
+      .hero-arrow.prev {
+        left: 10px;
+      }
+      .hero-arrow.next {
+        right: 10px;
       }
       .hero-visual-stage {
-        min-height: 250px;
+        min-height: 235px;
       }
       .hero-cake-collage {
-        height: 250px;
-        max-width: 340px;
+        height: 235px;
+        max-width: 310px;
+        margin: 0 auto;
       }
       .hero-photo-main {
-        width: 200px;
-        height: 200px;
+        width: 185px;
+        height: 185px;
       }
       .hero-photo-float-1 {
-        width: 112px;
-        height: 112px;
+        width: 96px;
+        height: 96px;
+        left: 8px;
+        top: 12px;
       }
       .hero-photo-float-2 {
-        width: 108px;
-        height: 108px;
+        width: 96px;
+        height: 96px;
+        right: 8px;
+        bottom: 16px;
+      }
+      .hero-brand-ribbon {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 4px;
+        font-size: 11px;
+        padding: 6px 12px;
+        white-space: nowrap;
+        max-width: calc(100vw - 36px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hero-copy-col {
+        padding: 4px 8px;
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        padding: 5px 12px;
+        margin-bottom: 10px;
+      }
+      .hero-title {
+        font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+        margin-bottom: 10px;
+      }
+      .hero-subtitle {
+        font-size: 14.5px;
+        margin-bottom: 18px;
       }
       .heading-title-text {
         font-size: 28px;
@@ -2632,14 +2785,140 @@
         display: none;
       }
       .pdp-grid,
-      .cart-grid {
+      .cart-grid,
+      .custom-studio-grid,
+      .booking-info-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .summary-box {
+        position: static;
       }
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .footer-menu {
-        gap: 32px;
+        gap: 28px 36px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .modal-backdrop {
+        padding: 8px;
+      }
+      .modal-card,
+      .modal-card.wide,
+      .modal-card.xl {
+        border-radius: 16px;
+        max-height: 94vh;
+      }
+      .modal-pink-header,
+      .modal-card.wide .modal-pink-header,
+      .modal-card.xl .modal-pink-header {
+        padding: 13px 14px;
+        border-radius: 16px 16px 0 0;
+      }
+      .modal-header-title {
+        font-size: 15px;
+        gap: 7px;
+        min-width: 0;
+      }
+      .modal-body {
+        padding: 14px;
+      }
+      .form-2col,
+      .slot-grid {
+        grid-template-columns: 1fr;
+      }
+      .cart-item-body {
+        padding: 12px;
+        gap: 10px;
+      }
+      .cart-item-body img {
+        width: 76px;
+        height: 76px;
+      }
+      .addons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .addon-thumb {
+        height: 108px;
+      }
+      .pdp-review-form {
+        flex-wrap: wrap;
+      }
+      .pdp-review-form select {
+        width: 92px !important;
+        flex-shrink: 0;
+      }
+      .subscribe-form {
+        width: 100%;
+        height: 48px;
+      }
+      .subscribe-form input {
+        flex: 1;
+        min-width: 0;
+        width: 0;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+      .subscribe-btn {
+        padding: 0 14px;
+        font-size: 12.5px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .newsletter-heading {
+        font-size: 20px;
+      }
+      .footer-content {
+        padding-bottom: 26px;
+        gap: 14px;
+      }
+      .footer-content-two {
+        gap: 28px;
+        flex-direction: column;
+      }
+      .footer-brand-col {
+        max-width: 100%;
+      }
+      .footer-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 24px;
+        width: 100%;
+      }
+      .floating-chat-wrap {
+        right: 14px;
+        bottom: 14px;
+      }
+      .chat-tooltip-pill {
+        display: none;
+      }
+      .chat-fab-btn {
+        width: 48px;
+        height: 48px;
+      }
+      .chat-drawer {
+        right: 12px;
+        left: 12px;
+        width: auto;
+        bottom: 72px;
+      }
+      .toast-stack {
+        top: 66px;
+        right: 10px;
+        left: 10px;
+        align-items: flex-end;
+      }
+      .toast-item {
+        max-width: 100%;
+      }
+      .rnr-container {
+        font-size: 11.5px;
+        flex-wrap: wrap;
+        gap: 3px;
       }
     }
 
@@ -2695,6 +2974,29 @@
       .pdp-thumbs {
         flex-direction: row;
         order: 2;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .header-left {
+        gap: 6px;
+      }
+      .brand-wordmark-main {
+        font-size: 19.5px;
+      }
+      .brand-wordmark-sub {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+      }
+      .profile-container {
+        gap: 8px;
+      }
+      .header-action-btn {
+        font-size: 9.5px;
       }
     }
   </style>
@@ -2769,13 +3071,22 @@
       </div>
     </header>
 
-    <!-- MOBILE SEARCH SUBBAR -->
+    <!-- MOBILE LOCATION & SEARCH SUBBAR -->
     <div class="mobile-subbar">
-      <div class="search desktop-search" style="flex:1">
-        <svg width="16" height="16" fill="none" stroke="#111" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-        <input id="mobileSearchInput" type="text" placeholder="Search cakes, flavours, occasions..." />
+      <div class="mobile-loc-row">
+        <button class="mobile-loc-pill" onclick="openLocationModal()" aria-label="Change Delivery Location">
+          <svg width="14" height="14" fill="none" stroke="#fc0015" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="mobileLocationText">Delivering to: Set delivery location</span>
+          <svg width="12" height="12" fill="none" stroke="#fc0015" stroke-width="2.4" viewBox="0 0 24 24" style="flex-shrink:0;margin-left:auto"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="outline-red-btn" style="padding:6px 10px;font-size:12px;flex-shrink:0" onclick="openCustomCakeModal()">Custom</button>
       </div>
-      <button class="outline-red-btn" style="padding:7px 11px;font-size:12px" onclick="openCustomCakeModal()">Custom</button>
+      <div class="mobile-search-row">
+        <div class="search desktop-search" style="flex:1">
+          <svg width="16" height="16" fill="none" stroke="#111" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+          <input id="mobileSearchInput" type="text" placeholder="Search cakes, flavours, occasions..." />
+        </div>
+      </div>
     </div>
 
     <!-- SECONDARY CATEGORY NAV -->
@@ -4476,10 +4787,13 @@
     function syncHeaderUI() {
       // Location
       const locEl = document.getElementById("headerLocationText");
+      const mobLocEl = document.getElementById("mobileLocationText");
       if (db.location) {
         locEl.textContent = db.location;
+        if (mobLocEl) mobLocEl.textContent = "Delivering to: " + db.location;
       } else {
         locEl.innerHTML = '<span class="deliver-prefix">Delivering To</span>';
+        if (mobLocEl) mobLocEl.textContent = "Set delivery location (Kolkata / Pan-India)";
       }
 
       // Cart count
@@ -4490,7 +4804,7 @@
 
       // User label
       const userLbl = document.getElementById("headerUserLabel");
-      userLbl.textContent = db.user ? db.user.name.split(" ")[0] : "Login/Signup";
+      userLbl.textContent = db.user ? db.user.name.split(" ")[0] : "Login";
     }
 
     /* =========================================================================
@@ -4944,10 +5258,10 @@
                     : `<div style="font-size:13px;color:#777">100% customer satisfaction on freshly baked batches. Be the first to leave a note below!</div>`
                 }
               </div>
-              <form onsubmit="submitProductReview(event, '${p.id}')" style="margin-top:10px;display:flex;gap:8px">
-                <input id="revText" class="field-input" style="padding:7px 10px;font-size:13px" placeholder="Write a quick review..." required />
-                <select id="revStars" class="field-input" style="width:82px;padding:7px"><option value="5">5 ★</option><option value="4">4 ★</option></select>
-                <button type="submit" class="outline-red-btn" style="padding:7px 12px;font-size:13px">Post</button>
+              <form onsubmit="submitProductReview(event, '${p.id}')" class="pdp-review-form" style="margin-top:10px;display:flex;gap:8px">
+                <input id="revText" class="field-input" style="padding:7px 10px;font-size:13px;flex:1 1 150px;min-width:0" placeholder="Write a quick review..." required />
+                <select id="revStars" class="field-input" style="width:92px;min-width:92px;padding:7px;white-space:nowrap"><option value="5">5 ★</option><option value="4">4 ★</option></select>
+                <button type="submit" class="outline-red-btn" style="padding:7px 12px;font-size:13px;flex-shrink:0">Post</button>
               </form>
             </div>
           </div>
@@ -5280,7 +5594,7 @@
             <!-- DELIVERY & CHECKOUT FORM -->
             <form id="checkoutForm" onsubmit="placeOrder(event)" style="margin-top:18px;border:1px solid #ebdfe2;border-radius:12px;padding:18px;background:#fff">
               <h3 style="font-size:17px;font-weight:700;margin-bottom:12px">Delivery Details &amp; Payment</h3>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="form-2col">
                 <div class="field-group">
                   <label class="field-label">Recipient Full Name *</label>
                   <input id="chkName" class="field-input" value="${db.user?.name || ""}" placeholder="e.g. Ananya Sen" required />
@@ -5310,7 +5624,7 @@
           <div class="summary-box">
             <h3 style="font-size:18px;font-weight:700;margin-bottom:14px">Order Summary</h3>
             <div style="display:flex;gap:8px;margin-bottom:14px">
-              <input id="couponCodeInput" class="field-input" value="${db.appliedCoupon || ""}" placeholder="Enter coupon code" style="padding:8px 10px;flex:1;min-width:150px" />
+              <input id="couponCodeInput" class="field-input" value="${db.appliedCoupon || ""}" placeholder="Enter coupon code" style="padding:8px 10px;flex:1;min-width:0" />
               <button class="outline-red-btn" style="padding:8px 14px;flex-shrink:0" onclick="applyCouponInput()">Apply</button>
             </div>
             <div style="font-size:12px;color:#666;margin-bottom:14px">
@@ -5458,12 +5772,12 @@
     function openCustomCakeModal() {
       customRefPhotoData = "";
       document.getElementById("customCakeModalBody").innerHTML = `
-        <div style="display:grid;grid-template-columns:1.25fr 0.9fr;gap:24px;align-items:start">
+        <div class="custom-studio-grid">
           <form onsubmit="submitCustomBooking(event)">
             <h3 style="font-size:20px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Design Your Dream Cake</h3>
             <p style="font-size:13.5px;color:#515151;margin-bottom:14px">Upload an inspiration photo, select tiers &amp; flavours, and get instant booking confirmation.</p>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-2col">
               <div class="field-group">
                 <label class="field-label">Your Name *</label>
                 <input id="custName" class="field-input" value="${db.user?.name || ""}" placeholder="Full Name" required />
@@ -5474,7 +5788,7 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-2col">
               <div class="field-group">
                 <label class="field-label">Occasion</label>
                 <select id="custOccasion" class="field-input">
@@ -5498,7 +5812,7 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-2col">
               <div class="field-group">
                 <label class="field-label">Weight &amp; Tiers</label>
                 <select id="custWeight" class="field-input">
@@ -5602,7 +5916,7 @@
 
       document.getElementById("trackModalBody").innerHTML = `
         <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
-          <input id="trackLookupInput" class="field-input" style="flex:1;min-width:220px" value="${activeOrderIdForTracking}" placeholder="Enter Order ID (e.g. EUP-2026-1001) or Phone" />
+          <input id="trackLookupInput" class="field-input" style="flex:1 1 180px;min-width:0" value="${activeOrderIdForTracking}" placeholder="Enter Order ID (e.g. EUP-2026-1001) or Phone" />
           <button class="primary-red-btn" style="width:auto;padding:0 24px" onclick="lookupOrder()">Track Order</button>
         </div>
 
@@ -5728,8 +6042,8 @@
           </div>
 
           <form onsubmit="addReminder(event)" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-            <input id="remName" class="field-input" style="flex:1;min-width:170px" placeholder="Person & Occasion (e.g. Mom's Birthday)" required />
-            <input id="remDate" type="date" class="field-input" style="width:170px" required />
+            <input id="remName" class="field-input" style="flex:1 1 180px;min-width:0" placeholder="Person & Occasion (e.g. Mom's Birthday)" required />
+            <input id="remDate" type="date" class="field-input" style="flex:0 1 170px;min-width:140px" required />
             <button type="submit" class="primary-red-btn" style="width:auto;padding:0 22px">+ Save Reminder</button>
           </form>
 
@@ -5837,7 +6151,7 @@
 
     function openBookingInfoModal() {
       document.getElementById("bookingInfoModalBody").innerHTML = `
-        <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center">
+        <div class="booking-info-grid">
           <div>
             <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:10px">
               <svg width="52" height="54" viewBox="0 0 64 68" fill="none">
@@ -5853,10 +6167,10 @@
             </div>
             <p style="font-family:var(--display-serif);font-style:italic;font-size:17px;color:#8c186d;margin-bottom:14px">“Freshly baked products with complete hygiene”</p>
 
-            <div style="background:#fff5ee;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.85">
-              <div style="display:flex;align-items:center;gap:7px"><strong>${ico("phone")} Mobile / Order Booking:</strong> <a href="tel:+917003660566" style="color:var(--heading-color);font-weight:700">+91 7003660566</a></div>
-              <div style="display:flex;align-items:center;gap:7px"><strong>${ico("camera")} Instagram:</strong> <a href="https://www.instagram.com/euphoria.the_cake_shop" target="_blank" rel="noopener" style="color:#8c186d;font-weight:700">@euphoria.the_cake_shop</a></div>
-              <div style="word-break:break-all;display:flex;align-items:center;gap:7px"><strong>${ico("mail")} Email:</strong> <a href="mailto:euphoriathecakeshopeuphoria@gmail.com" style="color:#4780c0;font-weight:600">euphoriathecakeshopeuphoria@gmail.com</a></div>
+            <div style="background:#fff5ee;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.75;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><strong style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">${ico("phone")} Mobile / Order Booking:</strong> <a href="tel:+917003660566" style="color:var(--heading-color);font-weight:700">+91 7003660566</a></div>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><strong style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">${ico("camera")} Instagram:</strong> <a href="https://www.instagram.com/euphoria.the_cake_shop" target="_blank" rel="noopener" style="color:#8c186d;font-weight:700">@euphoria.the_cake_shop</a></div>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><strong style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">${ico("mail")} Email:</strong> <a href="mailto:euphoriathecakeshopeuphoria@gmail.com" style="color:#4780c0;font-weight:600;overflow-wrap:anywhere">euphoriathecakeshopeuphoria@gmail.com</a></div>
             </div>
 
             <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
